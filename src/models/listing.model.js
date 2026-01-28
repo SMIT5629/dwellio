@@ -27,6 +27,13 @@ const ListingSchema = new mongoose.Schema({
         type: String,
 
     },
+    contactdetail:{
+        type:String,
+    },
+    holdername:{
+        type:String,
+    }
+    
 })
 
 module.exports = mongoose.model('Listing', ListingSchema);

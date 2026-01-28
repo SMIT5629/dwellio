@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const Listing = require("./models/listing.model");
 const path = require("path");
 const morgan = require("morgan");
+const methodOverride = require("method-override")
 
 dotenv.config();
 
@@ -15,11 +16,15 @@ app.set("views", path.join(__dirname, "views"));
 
 // middlewares
 app.use(express.json());
-app.use(express.urlencoded({ extended: true })); 
+app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
+app.use(methodOverride("_method"))
 
 // database connection
 connectDB();
+
+
+//routes
 
 app.get("/", (req, res) => {
     res.send("to swagat hai bhai");
@@ -40,7 +45,20 @@ app.get("/listings/:id", async (req, res) => {
     res.render("listings/show", { listing });
 });
 
+app.get("/listings/:id/edit", async (req, res) => {
+    const { id } = req.params;
+    const listing = await Listing.findById(id);
+    res.render("listings/edit", { listing });
+});
 
+//update
+app.put("/listings/:id", async (req, res) => {
+    const { id } = req.params;
+    await Listing.findByIdAndUpdate(id, {...req.body.listing})
+    res.redirect("/listings")
+})
+
+//create
 app.post("/listings", async (req, res) => {
     const newListing = new Listing(req.body.listing);
     await newListing.save();

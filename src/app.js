@@ -27,11 +27,11 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 // database connection
 connectDB();
 
-
 //routes
 
-app.get("/", (req, res) => {
-    res.send("to swagat hai bhai");
+app.get("/", async (req, res) => {
+    const allListings = await Listing.find({});
+    res.render("listings/index", { allListings });
 });
 
 app.get("/listings", async (req, res) => {

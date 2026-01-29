@@ -5,6 +5,7 @@ const Listing = require("./models/listing.model");
 const path = require("path");
 const morgan = require("morgan");
 const methodOverride = require("method-override")
+const ejsMate = require("ejs-mate")
 
 dotenv.config();
 
@@ -19,6 +20,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 app.use(methodOverride("_method"))
+app.engine("ejs",ejsMate)
+// app.use(express.static(path.join(__dirname,"../public")))
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 // database connection
 connectDB();
@@ -51,18 +55,25 @@ app.get("/listings/:id/edit", async (req, res) => {
     res.render("listings/edit", { listing });
 });
 
-//update
-app.put("/listings/:id", async (req, res) => {
-    const { id } = req.params;
-    await Listing.findByIdAndUpdate(id, {...req.body.listing})
-    res.redirect("/listings")
-})
-
 //create
 app.post("/listings", async (req, res) => {
     const newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
 });
+
+//delete
+app.delete("/listings/:id", async (req, res) => {
+    const { id } = req.params;
+    await Listing.findByIdAndDelete(id)
+    res.redirect("/listings");
+})
+
+//update
+app.put("/listings/:id", async (req, res) => {
+    const { id } = req.params;
+    await Listing.findByIdAndUpdate(id, { ...req.body.listing })
+    res.redirect("/listings")
+})
 
 module.exports = app;

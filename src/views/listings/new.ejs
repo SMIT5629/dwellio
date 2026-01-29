@@ -1,50 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<% layout("/layouts/boilerplate") %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Listing</title>
-</head>
+    <body>
 
-<body>
+        <h2>Create New Listing</h2>
 
-    <h2>Create New Listing</h2>
+        <form action="/listings" method="POST">
 
-    <form action="/listings" method="POST">
+            <label>Title</label><br>
+            <input type="text" name="listing[title]" placeholder="Enter title" required>
+            <br><br>
 
-        <label>Title</label><br>
-        <input type="text" name="listing[title]" placeholder="Enter title" required>
-        <br><br>
+            <label>Description</label><br>
+            <textarea name="listing[description]" placeholder="Enter description" required></textarea>
+            <br><br>
 
-        <label>Description</label><br>
-        <textarea name="listing[description]" placeholder="Enter description" required></textarea>
-        <br><br>
+            <label>Image URL</label><br>
+            <input type="text" name="listing[image]" placeholder="Enter image URL">
+            <br><br>
 
-        <label>Image URL</label><br>
-        <input type="text" name="listing[image]" placeholder="Enter image URL">
-        <br><br>
+            <label>Price</label><br>
+            <input type="number" name="listing[price]" placeholder="Enter price">
+            <br><br>
 
-        <label>Price</label><br>
-        <input type="number" name="listing[price]" placeholder="Enter price">
-        <br><br>
+            <label>Location</label><br>
+            <input type="text" name="listing[location]" placeholder="Enter location">
+            <br><br>
 
-        <label>Location</label><br>
-        <input type="text" name="listing[location]" placeholder="Enter location">
-        <br><br>
+            <label>Country</label><br>
+            <input type="text" name="listing[country]" placeholder="Enter country">
+            <br><br>
 
-        <label>Country</label><br>
-        <input type="text" name="listing[country]" placeholder="Enter country">
-        <br><br>
+            <label>Contact Details </label><br>
+            <input type="text" name="listing[contactdetail]" placeholder="Enter contact number">
+            <br><br>
 
-        <label>Contact Details </label><br>
-        <input type="text" name="listing[contactdetail]" placeholder="Enter contact number">
-        <br><br>
+            <button type="submit">ADD</button>
 
-        <button type="submit">ADD</button>
+        </form>
 
-    </form>
-
-</body>
-
-</html>
+    </body>

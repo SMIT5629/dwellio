@@ -1,50 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<% layout("/layouts/boilerplate") %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Listing</title>
-</head>
+    <body>
 
-<body>
+        <h2> Edit Listing</h2>
 
-    <h2> Edit Listing</h2>
+        <form method="post" action="/listings/<%= listing.id %>?_method=PUT">
 
-    <form method="post" action="/listings/<%= listing.id %>?_method=PUT" >
+            <label>Title</label><br>
+            <input type="text" name="listing[title]" value="<%= listing.title %>">
+            <br><br>
 
-        <label>Title</label><br>
-        <input type="text" name="listing[title]" value="<%= listing.title %>" >
-        <br><br>
+            <label>Description</label><br>
+            <textarea name="listing[description]"><%= listing.description %></textarea>
+            <br><br>
 
-        <label>Description</label><br>
-        <textarea name="listing[description]"  ><%= listing.description %></textarea>
-        <br><br>
+            <label>Image URL</label><br>
+            <input type="text" name="listing[image]" value="<%= listing.image %>">
+            <br><br>
 
-        <label>Image URL</label><br>
-        <input type="text" name="listing[image]" value="<%= listing.image %>">
-        <br><br>
+            <label>Price</label><br>
+            <input type="number" name="listing[price]" value="<%= listing.price %>">
+            <br><br>
 
-        <label>Price</label><br>
-        <input type="number" name="listing[price]" value="<%= listing.price %>">
-        <br><br>
+            <label>Location</label><br>
+            <input type="text" name="listing[location]" value="<%= listing.location %>">
+            <br><br>
 
-        <label>Location</label><br>
-        <input type="text" name="listing[location]" value="<%= listing.location %>">
-        <br><br>
+            <label>Country</label><br>
+            <input type="text" name="listing[country]" value="<%= listing.country %>">
+            <br><br>
 
-        <label>Country</label><br>
-        <input type="text" name="listing[country]" value="<%= listing.country %>">
-        <br><br>
+            <label>Contact Details </label><br>
+            <input type="text" name="listing[contactdetail]" value="<%= listing.contactdetail %>">
+            <br><br>
 
-        <label>Contact Details </label><br>
-        <input type="text" name="listing[contactdetail]" value="<%= listing.contactdetail %>">
-        <br><br>
+            <button type="submit">Update</button>
 
-        <button type="submit">ADD</button>
+        </form>
 
-    </form>
-
-</body>
-
-</html>
+    </body>

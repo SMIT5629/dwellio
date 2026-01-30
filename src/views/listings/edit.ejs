@@ -1,41 +1,58 @@
 <% layout("/layouts/boilerplate") %>
 
-    <body>
+    <body class="py-1 ">
+        <div class="col-md-8 col-lg-9 mx-auto">
 
-        <h2> Edit Listing</h2>
+            <h2 class="mb-4 fw-bold mt-4">Edit Listing</h2>
 
-        <form method="post" action="/listings/<%= listing.id %>?_method=PUT">
+            <form method="POST" action="/listings/<%= listing.id %>?_method=PUT" class="row g-3 mt">
 
-            <label>Title</label><br>
-            <input type="text" name="listing[title]" value="<%= listing.title %>">
-            <br><br>
+                <div class="col-12">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" id="title" name="listing[title]" value="<%= listing.title %>"
+                        class="form-control" required>
+                </div>
 
-            <label>Description</label><br>
-            <textarea name="listing[description]"><%= listing.description %></textarea>
-            <br><br>
+                <div class="col-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="listing[description]" class="form-control" rows="3"
+                        required><%= listing.description %></textarea>
+                </div>
 
-            <label>Image URL</label><br>
-            <input type="text" name="listing[image]" value="<%= listing.image %>">
-            <br><br>
+                <div class="col-12">
+                    <label for="image" class="form-label">Image URL</label>
+                    <input type="url" id="image" name="listing[image]" value="<%= listing.image %>"
+                        class="form-control">
+                </div>
 
-            <label>Price</label><br>
-            <input type="number" name="listing[price]" value="<%= listing.price %>">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="number" id="price" name="listing[price]" value="<%= listing.price %>"
+                        class="form-control">
+                </div>
 
-            <label>Location</label><br>
-            <input type="text" name="listing[location]" value="<%= listing.location %>">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" value="<%= listing.location %>"
+                        class="form-control">
+                </div>
 
-            <label>Country</label><br>
-            <input type="text" name="listing[country]" value="<%= listing.country %>">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" id="country" name="listing[country]" value="<%= listing.country %>"
+                        class="form-control">
+                </div>
 
-            <label>Contact Details </label><br>
-            <input type="text" name="listing[contactdetail]" value="<%= listing.contactdetail %>">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="contactdetail" class="form-label">Contact Details</label>
+                    <input type="text" id="contactdetail" name="listing[contactdetail]"
+                        value="<%= listing.contactdetail %>" class="form-control">
+                </div>
 
-            <button type="submit">Update</button>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-dark w-100">Update Listing</button>
+                </div>
 
-        </form>
-
+            </form>
+        </div>
     </body>

@@ -1,41 +1,57 @@
 <% layout("/layouts/boilerplate") %>
 
-    <body>
+    <body class="py-1">
+        <div class="col-md-8 col-lg-9 mx-auto">
+            <h2 class="mb-4 fw-bold mt-4">Create New Listing</h2>
 
-        <h2>Create New Listing</h2>
+            <form action="/listings" method="POST" class="row g-3 ">
 
-        <form action="/listings" method="POST">
+                <div class="col-12">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" id="title" name="listing[title]" placeholder="Enter title" class="form-control"
+                        required>
+                </div>
 
-            <label>Title</label><br>
-            <input type="text" name="listing[title]" placeholder="Enter title" required>
-            <br><br>
+                <div class="col-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="listing[description]" placeholder="Enter description"
+                        class="form-control" rows="3" required></textarea>
+                </div>
 
-            <label>Description</label><br>
-            <textarea name="listing[description]" placeholder="Enter description" required></textarea>
-            <br><br>
+                <div class="col-12">
+                    <label for="image" class="form-label">Image URL</label>
+                    <input type="url" id="image" name="listing[image]" placeholder="Enter image URL"
+                        class="form-control">
+                </div>
 
-            <label>Image URL</label><br>
-            <input type="text" name="listing[image]" placeholder="Enter image URL">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="number" id="price" name="listing[price]" placeholder="Enter price"
+                        class="form-control">
+                </div>
 
-            <label>Price</label><br>
-            <input type="number" name="listing[price]" placeholder="Enter price">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" placeholder="Enter location"
+                        class="form-control">
+                </div>
 
-            <label>Location</label><br>
-            <input type="text" name="listing[location]" placeholder="Enter location">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" id="country" name="listing[country]" placeholder="Enter country"
+                        class="form-control">
+                </div>
 
-            <label>Country</label><br>
-            <input type="text" name="listing[country]" placeholder="Enter country">
-            <br><br>
+                <div class="col-md-6">
+                    <label for="contactdetail" class="form-label">Contact Details</label>
+                    <input type="text" id="contactdetail" name="listing[contactdetail]"
+                        placeholder="Enter contact number" class="form-control">
+                </div>
 
-            <label>Contact Details </label><br>
-            <input type="text" name="listing[contactdetail]" placeholder="Enter contact number">
-            <br><br>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-dark w-100">Add Listing</button>
+                </div>
 
-            <button type="submit">ADD</button>
-
-        </form>
-
+            </form>
+        </div>
     </body>

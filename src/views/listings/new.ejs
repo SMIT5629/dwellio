@@ -4,49 +4,57 @@
         <div class="col-md-8 col-lg-9 mx-auto">
             <h2 class="mb-4 fw-bold mt-4">Create New Listing</h2>
 
-            <form action="/listings" method="POST" class="row g-3 ">
+            <form action="/listings" method="POST" novalidate class="row g-3 needs-validation ">
 
                 <div class="col-12">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" id="title" name="listing[title]" placeholder="Enter title" class="form-control"
                         required>
+                        <div class="invalid-feedback"> Please enter the title</div>
+                        <div class="valid-feedback">Title looks good!</div>
                 </div>
 
                 <div class="col-12">
                     <label for="description" class="form-label">Description</label>
                     <textarea id="description" name="listing[description]" placeholder="Enter description"
                         class="form-control" rows="3" required></textarea>
+                        <div class="invalid-feedback"> Please write some description</div>
                 </div>
 
                 <div class="col-12">
                     <label for="image" class="form-label">Image URL</label>
                     <input type="url" id="image" name="listing[image]" placeholder="Enter image URL"
-                        class="form-control">
+                        class="form-control" required>
+                        <div class="invalid-feedback"> Please enter image url</div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label for="price" class="form-label">Price</label>
-                    <input type="number" id="price" name="listing[price]" placeholder="Enter price"
-                        class="form-control">
+                    <input type="text" id="price" name="listing[price]" placeholder="Enter price" class="form-control"
+                        required>
+                        <div class="invalid-feedback"> Please enter the price</div>
                 </div>
-
-                <div class="col-md-6">
-                    <label for="location" class="form-label">Location</label>
-                    <input type="text" id="location" name="listing[location]" placeholder="Enter location"
-                        class="form-control">
-                </div>
-
-                <div class="col-md-6">
-                    <label for="country" class="form-label">Country</label>
-                    <input type="text" id="country" name="listing[country]" placeholder="Enter country"
-                        class="form-control">
-                </div>
-
-                <div class="col-md-6">
+                <div class="col-md-8">
                     <label for="contactdetail" class="form-label">Contact Details</label>
                     <input type="text" id="contactdetail" name="listing[contactdetail]"
-                        placeholder="Enter contact number" class="form-control">
+                        placeholder="Enter contact number" class="form-control" required>
+                        <div class="invalid-feedback"> Please enter contact details</div>
                 </div>
+
+                <div class="col-md-4">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" id="country" name="listing[country]" placeholder="Enter country"
+                        class="form-control" required>
+                        <div class="invalid-feedback">Country should be valid</div>
+                </div>
+
+                <div class="col-md-8">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" placeholder="Enter location"
+                        class="form-control" required>
+                        <div class="invalid-feedback">Location should be valid</div>
+                </div>
+
 
                 <div class="col-12">
                     <button type="submit" class="btn btn-dark w-100">Add Listing</button>

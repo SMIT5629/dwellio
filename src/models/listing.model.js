@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const { set } = require("../app");
+const Review = require("./review.model")
 
 const ListingSchema = new mongoose.Schema({
     title: {
@@ -27,13 +27,27 @@ const ListingSchema = new mongoose.Schema({
         type: String,
 
     },
-    contactdetail:{
-        type:String,
+    contactdetail: {
+        type: String,
     },
-    holdername:{
-        type:String,
+    holdername: {
+        type: String,
+    },
+    reviews: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Review"
+        }
+    ]
+
+})
+
+ListingSchema.post("findOneAndDelete", async (listing) => {
+    if (listing) {
+        await Review.deleteMany({ _id: { $in: listing.reviews } })
     }
-    
+
+
 })
 
 module.exports = mongoose.model('Listing', ListingSchema);

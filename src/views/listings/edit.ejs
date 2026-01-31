@@ -5,49 +5,60 @@
 
             <h2 class="mb-4 fw-bold mt-4">Edit Listing</h2>
 
-            <form method="POST" action="/listings/<%= listing.id %>?_method=PUT" class="row g-3 mt">
+            <form method="POST" action="/listings/<%= listing.id %>?_method=PUT" class="row g-3 mt needs-validation"
+                novalidate>
 
                 <div class="col-12">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" id="title" name="listing[title]" value="<%= listing.title %>"
                         class="form-control" required>
+                    <div class="invalid-feedback"> Please enter the title</div>
+                    <div class="valid-feedback">Title looks good!</div>
                 </div>
 
                 <div class="col-12">
                     <label for="description" class="form-label">Description</label>
                     <textarea id="description" name="listing[description]" class="form-control" rows="3"
                         required><%= listing.description %></textarea>
+                    <div class="invalid-feedback"> Please write some description</div>
                 </div>
 
                 <div class="col-12">
                     <label for="image" class="form-label">Image URL</label>
-                    <input type="url" id="image" name="listing[image]" value="<%= listing.image %>"
-                        class="form-control">
+                    <input type="url" id="image" name="listing[image]" value="<%= listing.image %>" class="form-control"
+                        required>
+                    <div class="invalid-feedback"> Please enter image url</div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label for="price" class="form-label">Price</label>
                     <input type="number" id="price" name="listing[price]" value="<%= listing.price %>"
-                        class="form-control">
+                        class="form-control" required>
+                    <div class="invalid-feedback"> Please write the price</div>
                 </div>
-
-                <div class="col-md-6">
-                    <label for="location" class="form-label">Location</label>
-                    <input type="text" id="location" name="listing[location]" value="<%= listing.location %>"
-                        class="form-control">
-                </div>
-
-                <div class="col-md-6">
-                    <label for="country" class="form-label">Country</label>
-                    <input type="text" id="country" name="listing[country]" value="<%= listing.country %>"
-                        class="form-control">
-                </div>
-
-                <div class="col-md-6">
+                <div class="col-md-8">
                     <label for="contactdetail" class="form-label">Contact Details</label>
                     <input type="text" id="contactdetail" name="listing[contactdetail]"
-                        value="<%= listing.contactdetail %>" class="form-control">
+                        value="<%= listing.contactdetail %>" class="form-control" required>
+                    <div class="invalid-feedback">Please enter contact details</div>
                 </div>
+
+
+                <div class="col-md-4">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" id="country" name="listing[country]" value="<%= listing.country %>"
+                        class="form-control" required>
+                    <div class="invalid-feedback">Country should be valid</div>
+                </div>
+
+                <div class="col-md-8">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" value="<%= listing.location %>"
+                        class="form-control" required>
+                    <div class="invalid-feedback">Location should be valid</div>
+
+                </div>
+
 
                 <div class="col-12">
                     <button type="submit" class="btn btn-dark w-100">Update Listing</button>

@@ -2,11 +2,13 @@ const express = require("express");
 const connectDB = require("./config/connectDB");
 const dotenv = require("dotenv");
 const path = require("path");
-const morgan = require("morgan");
+const morgan = require("morgan"); //for logging
 const methodOverride = require("method-override")
 const ejsMate = require("ejs-mate")
 const ExpressError = require("./utils/ExpressErrors")
 const cookieParser = require('cookie-parser');
+const session = require("express-session")
+const flash = require("connect-flash") //for flash messages
 
 const listingsRoutes = require("./routes/listing.route")
 const reviewsRoutes = require("./routes/review.route")
@@ -29,12 +31,33 @@ app.engine("ejs", ejsMate)
 app.use(express.static(path.join(__dirname, "..", "public")));
 app.use(cookieParser("secratecode21"))
 
+const sessionOption = {
+    secrete: "mysupersrceratecode",
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        httpOnly: true
+    }
+}
+
+app.use(session(sessionOption));
+app.use(flash())
+
+
 // database connection
 connectDB();
 
+app.use((req, res, next) => {
+    res.locals.success = req.flash("success")
+    res.locals.error = req.flash("error")
+    next();
+});
+
 //routes
 app.get('/', (req, res) => {
-   res.send(req.cookies)
+    res.send(req.cookies)
 });
 app.use("/listings", listingsRoutes);
 app.use("/listings/:id/reviews", reviewsRoutes);

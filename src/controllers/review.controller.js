@@ -7,18 +7,18 @@ const createReview = async (req, res) => {
     if (!req.body.review) {
         throw new ExpressError(400, "Bad Request!");
     }
-
     const listing = await Listing.findById(req.params.id);
+
     if (!listing) {
         throw new ExpressError(404, "Listing not found");
     }
-
     const newReview = new Review(req.body.review);
 
     listing.reviews.push(newReview);
 
     await newReview.save();
     await listing.save();
+    req.flash('success','New Review Added!')
 
     res.redirect(`/listings/${listing._id}`);
 };
@@ -37,6 +37,8 @@ const deleteReview = async (req, res) => {
     });
 
     await Review.findByIdAndDelete(reviewId);
+
+    req.flash('success','Review Deleted!')
 
     res.redirect(`/listings/${id}`);
 };

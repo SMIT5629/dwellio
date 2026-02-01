@@ -18,7 +18,9 @@ const showListing = async (req, res) => {
     const listing = await Listing.findById(id).populate("reviews");
 
     if (!listing) {
-        throw new ExpressError(404, "Listing not found");
+        // throw new ExpressError(404, "Listing not found");
+        req.flash('error', 'listing you requested for does not exists')
+        return res.redirect("/listings");
     }
 
     res.render("listings/show", { listing });
@@ -30,7 +32,9 @@ const renderEditForm = async (req, res) => {
     const listing = await Listing.findById(id);
 
     if (!listing) {
-        throw new ExpressError(404, "Listing not found");
+        // throw new ExpressError(404, "Listing not found");
+        req.flash('error', 'listing you requested for does not exists')
+        return res.redirect("/listings");
     }
 
     res.render("listings/edit", { listing });
@@ -44,7 +48,7 @@ const createListing = async (req, res) => {
 
     const newListing = new Listing(req.body.listing);
     await newListing.save();
-
+    req.flash('success', 'New listing Created!')
     res.redirect("/listings");
 };
 
@@ -61,7 +65,7 @@ const updateListing = async (req, res) => {
     if (!updated) {
         throw new ExpressError(404, "Listing not found");
     }
-
+    req.flash('success', 'Listing Updated!')
     res.redirect("/listings");
 };
 
@@ -69,6 +73,7 @@ const updateListing = async (req, res) => {
 const deleteListing = async (req, res) => {
     const { id } = req.params;
     await Listing.findByIdAndDelete(id);
+    req.flash('success', 'Listing Deleted!')
     res.redirect("/listings");
 };
 

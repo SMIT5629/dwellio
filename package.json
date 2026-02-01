@@ -11,10 +11,12 @@
   "author": "Smit Patel",
   "license": "ISC",
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.3",
     "ejs": "^4.0.1",
     "ejs-mate": "^4.0.0",
     "express": "^5.2.1",
+    "express-validator": "^7.3.1",
     "method-override": "^3.0.0",
     "mongoose": "^9.1.5",
     "morgan": "^1.10.1",

@@ -10,8 +10,14 @@ const cookieParser = require('cookie-parser');
 const session = require("express-session")
 const flash = require("connect-flash") //for flash messages
 
+const passport = require("passport");
+const LocalStrategy = require("passport-local").Strategy;
+const User = require("./models/User.model");
+
 const listingsRoutes = require("./routes/listing.route")
 const reviewsRoutes = require("./routes/review.route")
+const userRoutes = require("./routes/user.route")
+
 
 dotenv.config();
 
@@ -32,7 +38,7 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 app.use(cookieParser("secratecode21"))
 
 const sessionOption = {
-    secrete: "mysupersrceratecode",
+    secret: "mysupersrceratecode",
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -45,6 +51,13 @@ const sessionOption = {
 app.use(session(sessionOption));
 app.use(flash())
 
+// app.use(passport.initialize())
+// app.use(passport.session())
+// passport.use(new LocalStrategy(User.authenticate()));
+
+
+// passport.serializeUser(User.serializeUser());
+// passport.deserializeUser(User.deserializeUser());
 
 // database connection
 connectDB();
@@ -61,15 +74,21 @@ app.get('/', (req, res) => {
 });
 app.use("/listings", listingsRoutes);
 app.use("/listings/:id/reviews", reviewsRoutes);
+app.use("/", userRoutes);
 
+// app.use((req, res, next) => {
+//     next(new ExpressError(404, " Page Not Found!"));
+//     res.status(statusCode).render("error.ejs", { err })
+// });
 app.use((req, res, next) => {
-    next(new ExpressError(404, " Page Not Found!"));
-    res.status(statusCode).render("error.ejs", { err })
+    next(new ExpressError(404, "Page Not Found!"));
 });
 
+
 app.use((err, req, res, next) => {
-    let { statusCode = 500, message = "Something went Wrong!" } = err;
+    const { statusCode = 500, message = "Something went Wrong!" } = err;
     res.status(statusCode).render("error.ejs", { err })
 })
+
 
 module.exports = app;

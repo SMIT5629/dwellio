@@ -9,10 +9,10 @@ const ExpressError = require("./utils/ExpressErrors")
 const cookieParser = require('cookie-parser');
 const session = require("express-session")
 const flash = require("connect-flash") //for flash messages
-
 const passport = require("passport");
-const LocalStrategy = require("passport-local").Strategy;
-const User = require("./models/User.model");
+require("./config/passport");
+
+
 
 const listingsRoutes = require("./routes/listing.route")
 const reviewsRoutes = require("./routes/review.route")
@@ -49,15 +49,11 @@ const sessionOption = {
 }
 
 app.use(session(sessionOption));
+app.use(passport.initialize());
+app.use(passport.session());
 app.use(flash())
 
-// app.use(passport.initialize())
-// app.use(passport.session())
-// passport.use(new LocalStrategy(User.authenticate()));
 
-
-// passport.serializeUser(User.serializeUser());
-// passport.deserializeUser(User.deserializeUser());
 
 // database connection
 connectDB();
@@ -86,6 +82,9 @@ app.use((req, res, next) => {
 
 
 app.use((err, req, res, next) => {
+    if (res.headersSent) {
+        return next(err);
+    }
     const { statusCode = 500, message = "Something went Wrong!" } = err;
     res.status(statusCode).render("error.ejs", { err })
 })

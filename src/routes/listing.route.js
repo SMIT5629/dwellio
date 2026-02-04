@@ -4,26 +4,42 @@ const { validateListing } = require("../middlewares/validators")
 
 const wrapAsync = require("../utils/wrapAsync");
 const listingsController = require("../controllers/listing.controller");
+const isLoggedIn = require("../middlewares/auth")
 
-//index route
+
+// index
 router.get("/", wrapAsync(listingsController.index));
 
-//newlisting form route
-router.get("/new", listingsController.renderNewForm);
+// new listing form
+router.get("/new", isLoggedIn, listingsController.renderNewForm);
 
-//show route
+// show
 router.get("/:id", wrapAsync(listingsController.showListing));
 
-//edit listing route
-router.get("/:id/edit", wrapAsync(listingsController.renderEditForm));
+// edit listing form
+router.get("/:id/edit", isLoggedIn, wrapAsync(listingsController.renderEditForm));
 
-//create listing
-router.post("/", validateListing(false), wrapAsync(listingsController.createListing));
+// create listing
+router.post(
+    "/",
+    isLoggedIn,
+    validateListing(false),
+    wrapAsync(listingsController.createListing)
+);
 
-//update listing
-router.put("/:id", validateListing(true), wrapAsync(listingsController.updateListing));
+// update listing
+router.put(
+    "/:id",
+    isLoggedIn,
+    validateListing(true),
+    wrapAsync(listingsController.updateListing)
+);
 
-//delete lisiting
-router.delete("/:id", wrapAsync(listingsController.deleteListing));
+// delete listing
+router.delete(
+    "/:id",
+    isLoggedIn,
+    wrapAsync(listingsController.deleteListing)
+);
 
 module.exports = router;

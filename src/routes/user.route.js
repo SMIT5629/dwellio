@@ -9,10 +9,10 @@ router.get("/signup", userControllers.signUpForm);
 router.post("/signup", wrapAsync(userControllers.signUp));
 router.get("/login", userControllers.loginForm);
 router.post("/login", (req, res, next) => {
-    console.log("REQ BODY:", req.body);
     next();
 });
 
 router.post("/login", userControllers.login);
+router.get("/logout",userControllers.logout)
 
 module.exports = router;

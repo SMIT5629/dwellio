@@ -18,10 +18,21 @@
                 <a class="nav-link px-3" href="/listings/new">Add Listing</a>
             </div>
 
-            <div class="ms-auto d-flex align-items-center">
-                <a href="/login" class="btn btn-outline-dark btn-sm me-2">Log in</a>
-                <a href="/signup" class="btn btn-dark btn-sm">Sign up</a>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <% if (!currUser) { %>
+                    <a href="/login" class="btn btn-outline-dark btn-sm px-3">Log in</a>
+                    <a href="/signup" class="btn btn-dark btn-sm px-3">Sign up</a>
+
+                    <% } else { %>
+                        <span class="text-muted small me-1">
+                            <%= currUser.username %>
+                        </span>
+                        <a href="/logout" class="btn btn-outline-danger btn-sm px-3">
+                            Logout
+                        </a>
+                        <% } %>
             </div>
+
 
         </div>
     </div>

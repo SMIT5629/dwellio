@@ -7,6 +7,14 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true
+    },
+    //for profile purpose only
+    username: {
+        type: String,
+        unique: true,
+        sparse: true,     // allows nulls safely
+        trim: true,
+        lowercase: true
     }
 });
 

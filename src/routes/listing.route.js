@@ -4,14 +4,15 @@ const { validateListing } = require("../middlewares/validators")
 
 const wrapAsync = require("../utils/wrapAsync");
 const listingsController = require("../controllers/listing.controller");
-const isLoggedIn = require("../middlewares/auth")
+const { isLoggedIn } = require("../middlewares/auth");
+
 
 
 // index
 router.get("/", wrapAsync(listingsController.index));
 
 // new listing form
-router.get("/new", isLoggedIn, listingsController.renderNewForm);
+router.get("/new", isLoggedIn,listingsController.renderNewForm);
 
 // show
 router.get("/:id", wrapAsync(listingsController.showListing));

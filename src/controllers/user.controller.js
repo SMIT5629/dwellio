@@ -37,20 +37,10 @@ const loginForm = (req, res) => {
 };
 
 //login user
-const login = async (req, res, next) => {
-    passport.authenticate("local", (err, user, info) => {
-        if (err) return next(err);
-        if (!user) {
-            req.flash("error", "Invalid username or password");
-            return res.redirect("/login");
-        }
-        //autologin after signup
-        req.logIn(user, (err) => {
-            if (err) return next(err);
-            req.flash("success", "Welcome back to Dude!");
-            return res.redirect("/listings");
-        });
-    })(req, res, next);
+const login = (req, res) => {
+    req.flash("success", "Welcome back, Dude!");
+    const redirectUrl = res.locals.redirectUrl || "/listings";
+    res.redirect(redirectUrl);
 };
 
 //logout user

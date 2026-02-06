@@ -1,13 +1,13 @@
 const Listing = require("../models/listing.model");
 const ExpressError = require("../utils/ExpressErrors");
 
-//index 
+//index
 const index = async (req, res) => {
     const allListings = await Listing.find({});
     res.render("listings/index", { allListings });
 };
 
-//render newform 
+//render newform
 const renderNewForm = (req, res) => {
     // if (!req.isAuthenticated()) {
     //     req.flash("error", "You are not logged in!");
@@ -16,29 +16,30 @@ const renderNewForm = (req, res) => {
     res.render("listings/new");
 };
 
-
 // show
 const showListing = async (req, res) => {
     const { id } = req.params;
-    const listing = await Listing.findById(id).populate("reviews");
+    const listing = await Listing.findById(id)
+        .populate("reviews")
+        .populate("owner");
 
     if (!listing) {
         // throw new ExpressError(404, "Listing not found");
-        req.flash('error', 'listing you requested for does not exists')
+        req.flash("error", "listing you requested for does not exists");
         return res.redirect("/listings");
     }
-
+    console.log(listing);
     res.render("listings/show", { listing });
 };
 
-//edit form 
+//edit form
 const renderEditForm = async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id);
 
     if (!listing) {
         // throw new ExpressError(404, "Listing not found");
-        req.flash('error', 'listing you requested for does not exists')
+        req.flash("error", "listing you requested for does not exists");
         return res.redirect("/listings");
     }
 
@@ -52,8 +53,9 @@ const createListing = async (req, res) => {
     }
 
     const newListing = new Listing(req.body.listing);
+    newListing.owner = req.user._id
     await newListing.save();
-    req.flash('success', 'New listing Created!')
+    req.flash("success", "New listing Created!");
     res.redirect("/listings");
 };
 
@@ -64,13 +66,13 @@ const updateListing = async (req, res) => {
     const updated = await Listing.findByIdAndUpdate(
         id,
         { ...req.body.listing },
-        { new: true }
+        { new: true },
     );
 
     if (!updated) {
         throw new ExpressError(404, "Listing not found");
     }
-    req.flash('success', 'Listing Updated!')
+    req.flash("success", "Listing Updated!");
     res.redirect("/listings");
 };
 
@@ -78,7 +80,7 @@ const updateListing = async (req, res) => {
 const deleteListing = async (req, res) => {
     const { id } = req.params;
     await Listing.findByIdAndDelete(id);
-    req.flash('success', 'Listing Deleted!')
+    req.flash("success", "Listing Deleted!");
     res.redirect("/listings");
 };
 
@@ -89,5 +91,5 @@ module.exports = {
     renderEditForm,
     createListing,
     updateListing,
-    deleteListing
+    deleteListing,
 };

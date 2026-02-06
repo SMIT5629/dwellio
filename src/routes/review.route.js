@@ -4,7 +4,8 @@ const router = express.Router({ mergeParams: true });
 const wrapAsync = require("../utils/wrapAsync");
 const reviewsController = require("../controllers/review.controller");
 const { validateReview } = require("../middlewares/validators");
-const isLoggedIn = require("../middlewares/auth");
+const { isLoggedIn } = require("../middlewares/auth");
+
 
 //create review
 router.post(

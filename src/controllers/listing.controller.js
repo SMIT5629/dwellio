@@ -28,7 +28,6 @@ const showListing = async (req, res) => {
         req.flash("error", "listing you requested for does not exists");
         return res.redirect("/listings");
     }
-    console.log(listing);
     res.render("listings/show", { listing });
 };
 

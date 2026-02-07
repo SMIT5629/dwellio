@@ -46,6 +46,9 @@ const ListingSchema = new mongoose.Schema({
 
 })
 
+
+// Automatically deletes associated reviews when a listing is deleted
+
 ListingSchema.post("findOneAndDelete", async (listing) => {
     if (listing) {
         await Review.deleteMany({ _id: { $in: listing.reviews } })

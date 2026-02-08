@@ -11,7 +11,7 @@ const ReviewSchema = new mongoose.Schema({
         type:Date,
         default:Date.now()
     },
-    owner: {
+    author: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User"
         }

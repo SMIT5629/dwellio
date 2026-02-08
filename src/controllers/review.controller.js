@@ -17,7 +17,7 @@ const createReview = async (req, res) => {
         throw new ExpressError(404, "Listing not found");
     }
     const newReview = new Review(req.body.review);
-
+    newReview.author = req.user._id;
     listing.reviews.push(newReview);
 
     await newReview.save();

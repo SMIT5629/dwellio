@@ -44,7 +44,7 @@ const ListingSchema = new mongoose.Schema({
         ref: "User"
     }
 
-})
+},  { timestamps: true })
 
 
 // Automatically deletes associated reviews when a listing is deleted

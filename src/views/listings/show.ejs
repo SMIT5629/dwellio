@@ -113,16 +113,18 @@
                                     <div class="col-12 col-md-6 mb-3">
                                         <div class="card shadow-sm">
                                             <div class="card-body">
-                                                <h6 class="card-title mb-1">User</h6>
+                                                <h6 class="card-title mb-1">
+                                                    <%= review.author.username %>
+                                                </h6>
                                                 <p class="card-text mb-1">
                                                     <%= review.comment %>
                                                 </p>
                                                 <small class="text-muted">
                                                     <%= review.rating %> Stars
                                                 </small>
-
-                                                <% if (currUser && review.author && currUser._id.equals(review.author)) {
-                                                    %>
+                                                <!-- forntend authotization -->
+                                                <% if (currUser && review.author &&
+                                                    currUser._id.equals(review.author._id)) { %>
                                                     <form method="POST"
                                                         action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
                                                         class="mt-2">
@@ -131,6 +133,12 @@
                                                         </button>
                                                     </form>
                                                     <% } %>
+                                                        <p class="text-muted text-end small mb-1">
+                                                            <i class="fa-solid fa-clock"></i>
+
+                                                            At <%= review.createdAt.toDateString() %>
+                                                        </p>
+
 
 
                                             </div>

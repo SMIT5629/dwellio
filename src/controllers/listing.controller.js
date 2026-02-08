@@ -9,10 +9,10 @@ const index = async (req, res) => {
 
 //render newform
 const renderNewForm = (req, res) => {
-    // if (!req.isAuthenticated()) {
-    //     req.flash("error", "You are not logged in!");
-    //     return res.redirect("/login");
-    // }
+    if (!req.isAuthenticated()) {
+        req.flash("error", "You are not logged in!");
+        return res.redirect("/login");
+    }
     res.render("listings/new");
 };
 
@@ -20,7 +20,7 @@ const renderNewForm = (req, res) => {
 const showListing = async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id)
-        .populate("reviews")
+        .populate({ path: "reviews", populate: { path: "author" } })
         .populate("owner");
 
     if (!listing) {
@@ -41,6 +41,11 @@ const renderEditForm = async (req, res) => {
         req.flash("error", "listing you requested for does not exists");
         return res.redirect("/listings");
     }
+    ////authorization
+    if (!listing.owner.equals(res.locals.currUser._id)) {
+        req.flash("error", "You are not authorized to update this listing");
+        return res.redirect(`/listings/${id}`);
+    }
 
     res.render("listings/edit", { listing });
 };
@@ -52,7 +57,7 @@ const createListing = async (req, res) => {
     }
 
     const newListing = new Listing(req.body.listing);
-    newListing.owner = req.user._id
+    newListing.owner = req.user._id;
     await newListing.save();
     req.flash("success", "New listing Created!");
     res.redirect("/listings");
@@ -62,22 +67,34 @@ const createListing = async (req, res) => {
 const updateListing = async (req, res) => {
     const { id } = req.params;
 
-    const updated = await Listing.findByIdAndUpdate(
-        id,
-        { ...req.body.listing },
-        { new: true },
-    );
-
-    if (!updated) {
+    const listing = await Listing.findById(id);
+    if (!listing) {
         throw new ExpressError(404, "Listing not found");
     }
-    req.flash("success", "Listing Updated!");
-    res.redirect("/listings");
+    ////authorization
+    if (!listing.owner.equals(res.locals.currUser._id)) {
+        req.flash("error", "You are not authorized to update this listing");
+        return res.redirect(`/listings/${id}`);
+    }
+
+    await Listing.findByIdAndUpdate(id, { ...req.body.listing }, { new: true });
+
+    req.flash("success", "Listing updated successfully");
+    res.redirect(`/listings/${id}`);
 };
 
 //delete listing
 const deleteListing = async (req, res) => {
     const { id } = req.params;
+    const listing = await Listing.findById(id);
+    if (!listing) {
+        throw new ExpressError(404, "Listing not found");
+    }
+    //authorization
+    if (!listing.owner.equals(res.locals.currUser._id)) {
+        req.flash("error", "You are not authorized to delete this listing");
+        return res.redirect(`/listings/${id}`);
+    }
     await Listing.findByIdAndDelete(id);
     req.flash("success", "Listing Deleted!");
     res.redirect("/listings");

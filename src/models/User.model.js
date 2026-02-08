@@ -16,7 +16,7 @@ const UserSchema = new mongoose.Schema({
         trim: true,
         lowercase: true
     }
-});
+},  { timestamps: true });
 
 // Enables Passport authentication using email as the username
 UserSchema.plugin(passportLocalMongoose, {

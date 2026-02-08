@@ -7,8 +7,7 @@ const createReview = async (req, res) => {
     if (!req.isAuthenticated()) {
         req.flash("error", "You are not logged in!");
         return res.redirect("/login");
-    }
-    else if (!req.body.review) {
+    } else if (!req.body.review) {
         throw new ExpressError(400, "Bad Request!");
     }
     const listing = await Listing.findById(req.params.id);
@@ -22,7 +21,7 @@ const createReview = async (req, res) => {
 
     await newReview.save();
     await listing.save();
-    req.flash('success', 'New Review Added!')
+    req.flash("success", "New Review Added!");
 
     res.redirect(`/listings/${listing._id}`);
 };
@@ -37,17 +36,17 @@ const deleteReview = async (req, res) => {
     }
 
     await Listing.findByIdAndUpdate(id, {
-        $pull: { reviews: reviewId }
+        $pull: { reviews: reviewId },
     });
 
     await Review.findByIdAndDelete(reviewId);
 
-    req.flash('success', 'Review Deleted!')
+    req.flash("success", "Review Deleted!");
 
     res.redirect(`/listings/${id}`);
 };
 
 module.exports = {
     createReview,
-    deleteReview
+    deleteReview,
 };

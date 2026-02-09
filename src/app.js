@@ -67,7 +67,7 @@ app.use((req, res, next) => {
 
 //routes
 app.get('/', (req, res) => {
-    res.send(req.cookies)
+    res.render("home");
 });
 app.use("/listings", listingsRoutes);
 app.use("/listings/:id/reviews", reviewsRoutes);

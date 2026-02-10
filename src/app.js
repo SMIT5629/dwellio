@@ -17,6 +17,7 @@ require("./config/passport");
 const listingsRoutes = require("./routes/listing.route")
 const reviewsRoutes = require("./routes/review.route")
 const userRoutes = require("./routes/user.route")
+const otherRoutes = require("./routes/others.route")
 
 
 dotenv.config();
@@ -72,6 +73,7 @@ app.get('/', (req, res) => {
 app.use("/listings", listingsRoutes);
 app.use("/listings/:id/reviews", reviewsRoutes);
 app.use("/", userRoutes);
+app.use("/", otherRoutes);
 
 // app.use((req, res, next) => {
 //     next(new ExpressError(404, " Page Not Found!"));

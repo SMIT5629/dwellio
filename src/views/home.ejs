@@ -1,0 +1,98 @@
+<% layout("/layouts/boilerplate") %>
+
+<body class="py-1">
+<section class="container py-5">
+    <div class="row align-items-center">
+
+        <!-- TEXT -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h1 class="fw-bold display-5 mb-3">
+                Find your perfect stay with
+                <span style="color:#ff385c;">Dwellio</span>
+            </h1>
+
+            <p class="text-muted fs-5 mb-4">
+                Discover unique homes, cabins, and vacation rentals across the world.
+                Book trusted stays, hosted by real people.
+            </p>
+
+            <div class="d-flex gap-3">
+                <a href="/listings" class="btn btn-danger px-4 py-2">
+                    Explore Listings
+                </a>
+
+                <% if (!currUser) { %>
+                    <a href="/signup" class="btn btn-outline-secondary px-4 py-2">
+                        Become a Host
+                    </a>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- IMAGE -->
+        <div class="col-lg-6">
+            <div class="listing-img-wrapper">
+                <img
+                    src="/assets/home-page-image.png"
+                    alt="Vacation home"
+                    class="listing-img"
+                />
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container py-5">
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h5 class="fw-semibold mb-2">Unique Stays</h5>
+                <p class="text-muted mb-0">
+                    Handpicked homes you won’t find anywhere else.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h5 class="fw-semibold mb-2">Trusted Hosts</h5>
+                <p class="text-muted mb-0">
+                    Verified listings and real host profiles.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h5 class="fw-semibold mb-2">Easy Booking</h5>
+                <p class="text-muted mb-0">
+                    Simple, secure, and fast reservations.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+
+        <h2 class="fw-bold mb-3">
+            Ready to start your journey?
+        </h2>
+
+        <p class="text-muted mb-4">
+            Browse thousands of stays and book your next experience today.
+        </p>
+
+        <a href="/listings" class="btn btn-danger btn-lg px-5">
+            Start Exploring
+        </a>
+
+    </div>
+</section>
+</body>

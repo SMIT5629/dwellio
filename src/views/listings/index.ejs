@@ -1,0 +1,33 @@
+<% layout("/layouts/boilerplate") %>
+            <body class="py-1">
+
+                <h3 class="mb-4 pt-2 fw-semibold">All Listings</h3>
+
+                <div class="row g-4">
+                    <% for (let listing of allListings) { %>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+
+                                <div class="card border-0">
+
+                                    <div class="img-wrapper position-relative">
+                                        <img src="<%= listing.image %>" alt="<%= listing.title %>">
+                                    </div>
+
+                                    <div class="pt-2">
+                                        <h6 class="mb-1 fw-semibold text-truncate">
+                                            <%= listing.title %>
+                                        </h6>
+
+                                        <p class="text-muted small mb-0 text-truncate">
+                                            <%= listing.description %>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </a>
+                        </div>
+                        <% } %>
+                </div>
+
+            </body>

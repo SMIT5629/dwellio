@@ -1,6 +1,19 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="alert alert-danger col-6 offset-3 mt-4" role="alert">
-     <%= err.statusCode %><%= err.message %>
-   
+<div class="row justify-content-center my-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm text-center p-5">
+            <div class="mb-3">
+                <span class="badge rounded-pill text-bg-danger fs-6 px-3 py-2">
+                    Error <%= err.statusCode || 500 %>
+                </span>
+            </div>
+            <h4 class="fw-semibold mb-2">Oops! Something went wrong</h4>
+            <p class="text-muted mb-4"><%= err.message || "Unexpected error occurred." %></p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="/listings" class="btn btn-dwellio px-4">Explore Stays</a>
+                <a href="/" class="btn btn-outline-secondary px-4">Go Home</a>
+            </div>
+        </div>
+    </div>
 </div>

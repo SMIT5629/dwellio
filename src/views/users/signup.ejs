@@ -1,41 +1,100 @@
 <% layout("layouts/boilerplate") %>
 
-    <div class="row mt-4">
-        <div class="col-6 offset-3">
-
-            <h3 class="mb-3">Sign Up</h3>
-
-            <form action="/signup" method="POST" class="needs-validation" novalidate>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="email" name="email" required>
-                    <div class="valid-feedback">Looks good!</div>
-                    <div class="invalid-feedback">Please enter a valid email.</div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control" id="username" name="username" required minlength="3">
-                    <div class="valid-feedback">Looks good!</div>
-                    <div class="invalid-feedback">
-                        Username must be at least 3 characters.
+<div class="auth-wrapper">
+    <div class="row justify-content-center w-100 mx-0">
+        <div class="col-12 col-md-10 col-lg-10 col-xl-9 px-0">
+            <div class="auth-card row g-0">
+                <!-- Visual Side Panel -->
+                <div class="col-lg-5 d-none d-lg-block auth-visual">
+                    <img src="/assets/homepage-image.png" alt="Join Dwellio">
+                    <div class="auth-visual-overlay">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="/assets/logo4.png" alt="Dwellio" style="height: 28px; width: auto; position: static; opacity: 1;">
+                            <span class="fw-bold fs-4">dwellio</span>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Start your next adventure.</h4>
+                            <p class="small text-white-50 mb-3">
+                                Create a free Dwellio account to book handpicked homes, build your wishlist, or host your own stay.
+                            </p>
+                            <div class="d-flex flex-column gap-2 small">
+                                <span><i class="fa-solid fa-star text-dwellio me-2"></i>Discover unique properties worldwide</span>
+                                <span><i class="fa-solid fa-heart text-dwellio me-2"></i>Curate your personal wishlist</span>
+                                <span><i class="fa-solid fa-house text-dwellio me-2"></i>List and manage your property easily</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required minlength="6">
-                    <div class="valid-feedback">Strong password!</div>
-                    <div class="invalid-feedback">
-                        Password must be at least 6 characters.
+                <!-- Form Panel -->
+                <div class="col-12 col-lg-7 p-4 p-sm-5">
+                    <div class="d-flex align-items-center gap-2 d-lg-none mb-3">
+                        <img src="/assets/logo4.png" alt="Dwellio" style="height: 26px;">
+                        <span class="fw-bold fs-5 text-dwellio">dwellio</span>
                     </div>
+
+                    <div class="mb-4">
+                        <h3 class="fw-bold mb-1">Create your account</h3>
+                        <p class="text-muted small mb-0">Join Dwellio in seconds and explore stays tailored for you.</p>
+                    </div>
+
+                    <form action="/signup" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold small">Email address</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="you@example.com" autocomplete="email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold small">Username</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                                <input type="text" class="form-control" id="username" name="username"
+                                    placeholder="Choose a username" autocomplete="username" required minlength="3">
+                                <div class="invalid-feedback">Username must be at least 3 characters.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold small">Password</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Minimum 6 characters" autocomplete="new-password" required minlength="6">
+                                <button class="btn btn-outline-secondary border-start-0 toggle-password-btn"
+                                    type="button" data-target="password" aria-label="Show or hide password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="avatar" class="form-label fw-semibold small">Profile photo <span class="text-muted fw-normal">(Optional)</span></label>
+                            <div class="d-flex align-items-center gap-3">
+                                <img id="avatarPreview" src="" alt="Avatar preview" class="avatar-preview d-none">
+                                <div class="flex-grow-1">
+                                    <input type="file" class="form-control form-control-sm" id="avatar" name="avatar" accept="image/*">
+                                    <small class="form-text text-muted">JPG, PNG, GIF up to 10MB</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-dwellio w-100 py-2 mb-3" type="submit">
+                            Create Account
+                        </button>
+
+                        <p class="text-center text-muted small mb-0">
+                            Already have an account?
+                            <a href="/login" class="fw-semibold text-dwellio text-decoration-none">Log in</a>
+                        </p>
+                    </form>
                 </div>
-
-                <button class="btn btn-primary w-100" type="submit">
-                    Sign Up
-                </button>
-
-            </form>
+            </div>
         </div>
     </div>
+</div>

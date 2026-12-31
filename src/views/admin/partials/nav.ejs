@@ -1,0 +1,33 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 pb-3 border-bottom mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-1">
+                <i class="fa-solid fa-shield-halved me-1"></i>Admin Panel
+            </span>
+        </div>
+        <h3 class="fw-bold mb-0">Dwellio Management</h3>
+    </div>
+
+    <ul class="nav nav-pills admin-nav-pills gap-1 bg-light p-1 rounded-3">
+        <li class="nav-item">
+            <a class="nav-link <%= activeTab === 'overview' ? 'active' : '' %>" href="/admin">
+                <i class="fa-solid fa-chart-pie me-1"></i>Overview
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <%= activeTab === 'users' ? 'active' : '' %>" href="/admin/users">
+                <i class="fa-solid fa-users me-1"></i>Users
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <%= activeTab === 'listings' ? 'active' : '' %>" href="/admin/listings">
+                <i class="fa-solid fa-house me-1"></i>Listings
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <%= activeTab === 'bookings' ? 'active' : '' %>" href="/admin/bookings">
+                <i class="fa-solid fa-calendar-check me-1"></i>Bookings
+            </a>
+        </li>
+    </ul>
+</div>

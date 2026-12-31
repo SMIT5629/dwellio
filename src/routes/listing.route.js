@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router({ mergeParams: true });
 const { validateListing } = require("../middlewares/validators")
+const { upload, uploadToImageKit } = require("../middlewares/imagekit");
 
 const wrapAsync = require("../utils/wrapAsync");
 const listingsController = require("../controllers/listing.controller");
@@ -12,6 +13,8 @@ router
     .get(wrapAsync(listingsController.index))
     .post(
         isLoggedIn,
+        upload.single("listing[image]"),
+        uploadToImageKit,
         validateListing(false),
         wrapAsync(listingsController.createListing)
     );
@@ -25,6 +28,8 @@ router
     .get(wrapAsync(listingsController.showListing))
     .put(
         isLoggedIn,
+        upload.single("listing[image]"),
+        uploadToImageKit,
         validateListing(true),
         wrapAsync(listingsController.updateListing)
     )

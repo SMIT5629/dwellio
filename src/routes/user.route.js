@@ -4,13 +4,18 @@ const router = express.Router({ mergeParams: true });
 const wrapAsync = require("../utils/wrapAsync");
 const userControllers = require("../controllers/user.controller");
 const passport = require("passport");
-const { saveRedirectUrl } = require("../middlewares/auth");
+const { saveRedirectUrl, isLoggedIn } = require("../middlewares/auth");
+const { upload, uploadToImageKit } = require("../middlewares/imagekit");
 
 // signup
 router
     .route("/signup")
     .get(userControllers.signUpForm)
-    .post(wrapAsync(userControllers.signUp));
+    .post(
+        upload.single("avatar"),
+        uploadToImageKit,
+        wrapAsync(userControllers.signUp)
+    );
 
 // login
 router
@@ -20,13 +25,22 @@ router
         saveRedirectUrl,
         passport.authenticate("local", {
             failureRedirect: "/login",
-            failureFlash: "Invalid username or password",
+            failureFlash: "Invalid email or password",
         }),
         userControllers.login
     );
 
 // logout
 router.get("/logout", userControllers.logout);
+
+// update avatar
+router.post(
+    "/avatar",
+    isLoggedIn,
+    upload.single("avatar"),
+    uploadToImageKit,
+    wrapAsync(userControllers.updateAvatar)
+);
 
 module.exports = router;
 // router.get("/signup", userControllers.signUpForm);
@@ -37,7 +51,7 @@ module.exports = router;
 //     saveRedirectUrl,
 //     passport.authenticate("local", {
 //         failureRedirect: "/login",
-//         failureFlash: "Invalid username or password"
+//         failureFlash: "Invalid email or password"
 //     }),
 //     userControllers.login
 // );

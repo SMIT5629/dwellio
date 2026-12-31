@@ -2,7 +2,7 @@ const Review = require("../models/review.model");
 const Listing = require("../models/listing.model");
 const ExpressError = require("../utils/ExpressErrors");
 
-//create review
+// Create review
 const createReview = async (req, res) => {
     if (!req.isAuthenticated()) {
         req.flash("error", "You are not logged in!");
@@ -21,12 +21,12 @@ const createReview = async (req, res) => {
 
     await newReview.save();
     await listing.save();
-    req.flash("success", "New Review Added!");
+    req.flash("success", "New review added!");
 
     res.redirect(`/listings/${listing._id}`);
 };
 
-//delete review
+// Delete review (author or admin only)
 const deleteReview = async (req, res) => {
     const { id, reviewId } = req.params;
 
@@ -35,13 +35,20 @@ const deleteReview = async (req, res) => {
         throw new ExpressError(404, "Review not found");
     }
 
+    const isOwner = review.author && review.author.equals(req.user._id);
+    const isAdminUser = req.user.role === "admin";
+    if (!isOwner && !isAdminUser) {
+        req.flash("error", "You are not authorized to delete this review.");
+        return res.redirect(`/listings/${id}`);
+    }
+
     await Listing.findByIdAndUpdate(id, {
         $pull: { reviews: reviewId },
     });
 
     await Review.findByIdAndDelete(reviewId);
 
-    req.flash("success", "Review Deleted!");
+    req.flash("success", "Review deleted!");
 
     res.redirect(`/listings/${id}`);
 };

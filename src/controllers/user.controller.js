@@ -1,66 +1,82 @@
-const User = require("../models/User.model")
-const ExpressError = require("../utils/ExpressErrors");
-const passport = require("passport");
-
+const User = require("../models/User.model");
 
 const signUpForm = (req, res) => {
+    if (req.isAuthenticated()) {
+        return res.redirect("/listings");
+    }
     res.render("users/signup");
 };
 
-//signup user
+// Signup user
 const signUp = async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
-        const newUser = new User({ email, username });
-        
+        if (!email || !username || !password) {
+            req.flash("error", "Email, username, and password are required.");
+            return res.redirect("/signup");
+        }
+
+        if (password.length < 6) {
+            req.flash("error", "Password must be at least 6 characters.");
+            return res.redirect("/signup");
+        }
+
+        // Always enforce standard user role on public signup
+        const newUser = new User({
+            email: email.trim().toLowerCase(),
+            username: username.trim().toLowerCase(),
+            role: "user",
+        });
+
         // Use ImageKit URL if avatar image was uploaded
         if (req.imageUrl) {
             newUser.avatar = req.imageUrl;
         }
-        
+
         const registeredUser = await User.register(newUser, password);
 
-        req.login(registeredUser, err => {
+        req.login(registeredUser, (err) => {
             if (err) {
-                req.flash("error", "Auto-login failed. Please login manually.");
+                req.flash("error", "Auto-login failed. Please log in manually.");
                 return res.redirect("/login");
             }
-            req.flash("success", "Welcome to Airbnb!");
+            req.flash("success", "Welcome to Dwellio!");
             return res.redirect("/listings");
         });
-
     } catch (err) {
         req.flash("error", err.message);
         return res.redirect("/signup");
     }
 };
 
-
-//render login form
+// Render login form
 const loginForm = (req, res) => {
+    if (req.isAuthenticated()) {
+        return res.redirect("/listings");
+    }
     res.render("users/login");
 };
 
-//login user
+// Login user
 const login = (req, res) => {
-    req.flash("success", "Welcome back, Dude!");
+    req.flash("success", `Welcome back, ${req.user.username}!`);
     const redirectUrl = res.locals.redirectUrl || "/listings";
     res.redirect(redirectUrl);
 };
 
-//logout user
-const logout = (req,res,next)=>{
-    req.logout((err)=>{
+// Logout user
+const logout = (req, res, next) => {
+    req.logout((err) => {
         if (err) {
-            next(err)
+            return next(err);
         }
-        req.flash("success", "Logout succecssfully!");
-        res.redirect("/listings")
-    })
-}
+        req.flash("success", "Logged out successfully!");
+        res.redirect("/listings");
+    });
+};
 
-//update avatar
+// Update avatar
 const updateAvatar = async (req, res) => {
     try {
         if (!req.user) {
@@ -73,7 +89,7 @@ const updateAvatar = async (req, res) => {
             return res.redirect("/profile");
         }
 
-        const updatedUser = await User.findByIdAndUpdate(
+        await User.findByIdAndUpdate(
             req.user._id,
             { avatar: req.imageUrl },
             { new: true }
@@ -93,5 +109,5 @@ module.exports = {
     login,
     loginForm,
     logout,
-    updateAvatar
+    updateAvatar,
 };

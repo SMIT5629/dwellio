@@ -1,0 +1,92 @@
+<% layout("/layouts/boilerplate") %>
+
+<%- include("./partials/nav") %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h5 class="fw-bold mb-0">Users (<%= users.length %>)</h5>
+
+    <form action="/admin/users" method="GET" class="d-flex gap-2">
+        <input type="text" name="q" value="<%= searchQuery %>" class="form-control form-control-sm"
+            placeholder="Search username or email..." style="min-width: 220px;">
+        <button type="submit" class="btn btn-dwellio btn-sm px-3">Search</button>
+        <% if (searchQuery) { %>
+            <a href="/admin/users" class="btn btn-outline-secondary btn-sm">Reset</a>
+        <% } %>
+    </form>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small">
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Listings</th>
+                    <th>Bookings</th>
+                    <th>Joined</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                <% if (users.length === 0) { %>
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No users found.</td>
+                    </tr>
+                <% } else { %>
+                    <% users.forEach((u) => {
+                        const isSelf = currUser && currUser._id.equals(u._id);
+                    %>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <% if (u.avatar) { %>
+                                        <img src="<%= u.avatar %>" alt="<%= u.username %>" class="user-avatar-chip">
+                                    <% } else { %>
+                                        <span class="user-avatar-chip"><%= (u.username || u.email || 'U').charAt(0) %></span>
+                                    <% } %>
+                                    <div>
+                                        <span class="fw-semibold"><%= u.username || "—" %></span>
+                                        <% if (isSelf) { %>
+                                            <span class="badge bg-info-subtle text-info ms-1">You</span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-muted"><%= u.email %></td>
+                            <td>
+                                <span class="badge rounded-pill text-capitalize <%= u.role === 'admin' ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' %>">
+                                    <%= u.role || "user" %>
+                                </span>
+                            </td>
+                            <td><%= u.listingCount %></td>
+                            <td><%= u.bookingCount %></td>
+                            <td class="text-muted"><%= u.createdAt ? u.createdAt.toDateString() : "—" %></td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2 align-items-center">
+                                    <% if (!isSelf) { %>
+                                        <form method="POST" action="/admin/users/<%= u._id %>/role?_method=PATCH">
+                                            <input type="hidden" name="role" value="<%= u.role === 'admin' ? 'user' : 'admin' %>">
+                                            <button type="submit" class="btn btn-outline-primary btn-sm">
+                                                <%= u.role === 'admin' ? 'Make User' : 'Make Admin' %>
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="/admin/users/<%= u._id %>?_method=DELETE"
+                                            onsubmit="return confirm('Delete user <%= u.username %> and all their listings/bookings/reviews?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    <% } else { %>
+                                        <span class="text-muted fst-italic">Protected</span>
+                                    <% } %>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

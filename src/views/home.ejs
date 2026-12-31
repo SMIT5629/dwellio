@@ -1,14 +1,12 @@
 <% layout("/layouts/boilerplate") %>
 
-<body class="py-1">
-<section class="container py-5">
-    <div class="row align-items-center">
-
+<section class="py-5">
+    <div class="row align-items-center g-4">
         <!-- TEXT -->
-        <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="col-lg-6 mb-3 mb-lg-0">
             <h1 class="fw-bold display-5 mb-3">
                 Find your perfect stay with
-                <span style="color:#ff385c;">Dwellio</span>
+                <span class="text-dwellio">Dwellio</span>
             </h1>
 
             <p class="text-muted fs-5 mb-4">
@@ -16,8 +14,17 @@
                 Book trusted stays, hosted by real people.
             </p>
 
-            <div class="d-flex gap-3">
-                <a href="/listings" class="btn btn-danger px-4 py-2">
+            <!-- Quick Search Pill -->
+            <form action="/listings" method="GET" class="hero-search-pill d-flex align-items-center gap-2 mb-4">
+                <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                <input type="text" name="q" placeholder="Where are you going? (e.g., Malibu, Goa, Aspen)">
+                <button type="submit" class="btn btn-dwellio rounded-pill px-4 flex-shrink-0">
+                    Search
+                </button>
+            </form>
+
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="/listings" class="btn btn-dwellio px-4 py-2">
                     Explore Listings
                 </a>
 
@@ -25,13 +32,17 @@
                     <a href="/signup" class="btn btn-outline-secondary px-4 py-2">
                         Become a Host
                     </a>
+                <% } else { %>
+                    <a href="/bookings" class="btn btn-outline-secondary px-4 py-2">
+                        My Bookings
+                    </a>
                 <% } %>
             </div>
         </div>
 
         <!-- IMAGE -->
         <div class="col-lg-6">
-            <div class="listing-img-wrapper">
+            <div class="listing-img-wrapper shadow-sm">
                 <img
                     src="/assets/home-page-image.png"
                     alt="Vacation home"
@@ -39,16 +50,15 @@
                 />
             </div>
         </div>
-
     </div>
 </section>
 
 <!-- FEATURES -->
-<section class="container py-5">
+<section class="py-4">
     <div class="row text-center g-4">
-
         <div class="col-md-4">
-            <div class="card p-4 h-100">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="mb-3 text-dwellio fs-3"><i class="fa-solid fa-house-chimney"></i></div>
                 <h5 class="fw-semibold mb-2">Unique Stays</h5>
                 <p class="text-muted mb-0">
                     Handpicked homes you won’t find anywhere else.
@@ -57,7 +67,8 @@
         </div>
 
         <div class="col-md-4">
-            <div class="card p-4 h-100">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="mb-3 text-dwellio fs-3"><i class="fa-solid fa-circle-check"></i></div>
                 <h5 class="fw-semibold mb-2">Trusted Hosts</h5>
                 <p class="text-muted mb-0">
                     Verified listings and real host profiles.
@@ -66,33 +77,28 @@
         </div>
 
         <div class="col-md-4">
-            <div class="card p-4 h-100">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="mb-3 text-dwellio fs-3"><i class="fa-regular fa-calendar-check"></i></div>
                 <h5 class="fw-semibold mb-2">Easy Booking</h5>
                 <p class="text-muted mb-0">
-                    Simple, secure, and fast reservations.
+                    Simple, secure, and conflict-free reservations.
                 </p>
             </div>
         </div>
-
     </div>
 </section>
 
 <!-- CALL TO ACTION -->
-<section class="bg-light py-5">
-    <div class="container text-center">
+<section class="bg-light rounded-4 py-5 px-3 my-4 text-center">
+    <h2 class="fw-bold mb-3">
+        Ready to start your journey?
+    </h2>
 
-        <h2 class="fw-bold mb-3">
-            Ready to start your journey?
-        </h2>
+    <p class="text-muted mb-4">
+        Browse curated stays, save your favourites, and book your next getaway today.
+    </p>
 
-        <p class="text-muted mb-4">
-            Browse thousands of stays and book your next experience today.
-        </p>
-
-        <a href="/listings" class="btn btn-danger btn-lg px-5">
-            Start Exploring
-        </a>
-
-    </div>
+    <a href="/listings" class="btn btn-dwellio btn-lg px-5">
+        Start Exploring
+    </a>
 </section>
-</body>

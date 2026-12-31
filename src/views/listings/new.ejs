@@ -1,66 +1,75 @@
 <% layout("/layouts/boilerplate") %>
 
-    <body class="py-1">
-        <div class="col-md-8 col-lg-9 mx-auto">
-            <h2 class="mb-4 fw-bold mt-4">Create New Listing</h2>
+<div class="col-md-9 col-lg-8 mx-auto my-4">
+    <div class="card border-0 shadow-sm p-4 p-sm-5">
+        <h2 class="mb-1 fw-bold">Create New Listing</h2>
+        <p class="text-muted small mb-4">Share your property with travelers on Dwellio.</p>
 
-            <form action="/listings" method="POST" enctype="multipart/form-data" novalidate class="row g-3 needs-validation ">
+        <form action="/listings" method="POST" enctype="multipart/form-data" novalidate class="row g-3 needs-validation">
+            <div class="col-12">
+                <label for="title" class="form-label fw-semibold small">Title</label>
+                <input type="text" id="title" name="listing[title]" placeholder="e.g., Cozy Beachfront Villa" class="form-control" required>
+                <div class="invalid-feedback">Please enter the title.</div>
+                <div class="valid-feedback">Title looks good!</div>
+            </div>
 
-                <div class="col-12">
-                    <label for="title" class="form-label">Title</label>
-                    <input type="text" id="title" name="listing[title]" placeholder="Enter title" class="form-control"
-                        required>
-                        <div class="invalid-feedback"> Please enter the title</div>
-                        <div class="valid-feedback">Title looks good!</div>
-                </div>
+            <div class="col-12">
+                <label for="description" class="form-label fw-semibold small">Description</label>
+                <textarea id="description" name="listing[description]" placeholder="Describe what makes your place special..."
+                    class="form-control" rows="3" required minlength="10"></textarea>
+                <div class="invalid-feedback">Please write at least 10 characters.</div>
+            </div>
 
-                <div class="col-12">
-                    <label for="description" class="form-label">Description</label>
-                    <textarea id="description" name="listing[description]" placeholder="Enter description"
-                        class="form-control" rows="3" required></textarea>
-                        <div class="invalid-feedback"> Please write some description</div>
-                </div>
+            <div class="col-12">
+                <label for="image" class="form-label fw-semibold small">Property Image</label>
+                <input type="file" id="image" name="listing[image]" accept="image/*" class="form-control" required>
+                <div class="invalid-feedback">Please upload an image.</div>
+                <small class="form-text text-muted">Supported formats: JPG, PNG, GIF (Max 10MB)</small>
+            </div>
 
-                <div class="col-12">
-                    <label for="image" class="form-label">Image</label>
-                    <input type="file" id="image" name="listing[image]" accept="image/*"
-                        class="form-control" required>
-                        <div class="invalid-feedback"> Please upload an image</div>
-                        <small class="form-text text-muted">Supported formats: JPG, PNG, GIF (Max 10MB)</small>
-                </div>
+            <div class="col-md-4">
+                <label for="price" class="form-label fw-semibold small">Price per Night (₹)</label>
+                <input type="number" id="price" name="listing[price]" placeholder="e.g., 2500" min="1" class="form-control" required>
+                <div class="invalid-feedback">Please enter a valid positive price.</div>
+            </div>
 
-                <div class="col-md-4">
-                    <label for="price" class="form-label">Price</label>
-                    <input type="text" id="price" name="listing[price]" placeholder="Enter price" class="form-control"
-                        required>
-                        <div class="invalid-feedback"> Please enter the price</div>
-                </div>
-                <div class="col-md-8">
-                    <label for="contactdetail" class="form-label">Contact Details</label>
-                    <input type="text" id="contactdetail" name="listing[contactdetail]"
-                        placeholder="Enter contact number" class="form-control" required>
-                        <div class="invalid-feedback"> Please enter contact details</div>
-                </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label fw-semibold small">Category</label>
+                <select id="category" name="listing[category]" class="form-select" required>
+                    <% (categories || ["Other"]).forEach((cat) => { %>
+                        <option value="<%= cat %>"><%= cat %></option>
+                    <% }) %>
+                </select>
+            </div>
 
-                <div class="col-md-4">
-                    <label for="country" class="form-label">Country</label>
-                    <input type="text" id="country" name="listing[country]" placeholder="Enter country"
-                        class="form-control" required>
-                        <div class="invalid-feedback">Country should be valid</div>
-                </div>
+            <div class="col-md-4">
+                <label for="maxGuests" class="form-label fw-semibold small">Max Guests</label>
+                <input type="number" id="maxGuests" name="listing[maxGuests]" min="1" max="20" value="4" class="form-control" required>
+                <div class="invalid-feedback">Enter guests between 1 and 20.</div>
+            </div>
 
-                <div class="col-md-8">
-                    <label for="location" class="form-label">Location</label>
-                    <input type="text" id="location" name="listing[location]" placeholder="Enter location"
-                        class="form-control" required>
-                        <div class="invalid-feedback">Location should be valid</div>
-                </div>
+            <div class="col-md-6">
+                <label for="contactdetail" class="form-label fw-semibold small">Contact Details</label>
+                <input type="text" id="contactdetail" name="listing[contactdetail]"
+                    placeholder="Phone or email" class="form-control" required>
+                <div class="invalid-feedback">Please enter contact details.</div>
+            </div>
 
+            <div class="col-md-3">
+                <label for="location" class="form-label fw-semibold small">Location</label>
+                <input type="text" id="location" name="listing[location]" placeholder="City" class="form-control" required>
+                <div class="invalid-feedback">Location is required.</div>
+            </div>
 
-                <div class="col-12">
-                    <button type="submit" class="btn btn-dark w-100">Add Listing</button>
-                </div>
+            <div class="col-md-3">
+                <label for="country" class="form-label fw-semibold small">Country</label>
+                <input type="text" id="country" name="listing[country]" placeholder="Country" class="form-control" required>
+                <div class="invalid-feedback">Country is required.</div>
+            </div>
 
-            </form>
-        </div>
-    </body>
+            <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-dwellio w-100 py-2">Publish Listing</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,5 +1,18 @@
 const mongoose = require("mongoose");
-const Review = require("./review.model")
+const Review = require("./review.model");
+
+const LISTING_CATEGORIES = [
+    "Beachfront",
+    "Cabin",
+    "City",
+    "Luxury",
+    "Mountain",
+    "Villa",
+    "Treehouse",
+    "Trending",
+    "Lakefront",
+    "Other",
+];
 
 const ListingSchema = new mongoose.Schema({
     title: {
@@ -12,19 +25,29 @@ const ListingSchema = new mongoose.Schema({
     },
     image: {
         type: String,
-        default: "https://share.google/vpNqSxprSlVOskGZ3",
+        default: "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=800&q=60",
     },
     price: {
         type: Number,
-
+        required: true,
+        min: 0
     },
     location: {
         type: String,
-
     },
     country: {
         type: String,
-
+    },
+    category: {
+        type: String,
+        enum: LISTING_CATEGORIES,
+        default: "Other"
+    },
+    maxGuests: {
+        type: Number,
+        default: 4,
+        min: 1,
+        max: 20
     },
     contactdetail: {
         type: String,
@@ -43,17 +66,25 @@ const ListingSchema = new mongoose.Schema({
         ref: "User"
     }
 
-},  { timestamps: true })
+}, { timestamps: true });
 
-
-// Automatically deletes associated reviews when a listing is deleted
-
+// Automatically delete associated reviews, bookings, and wishlist references when a listing is deleted
 ListingSchema.post("findOneAndDelete", async (listing) => {
     if (listing) {
-        await Review.deleteMany({ _id: { $in: listing.reviews } })
+        if (listing.reviews && listing.reviews.length > 0) {
+            await Review.deleteMany({ _id: { $in: listing.reviews } });
+        }
+        const Booking = mongoose.model("Booking");
+        const User = mongoose.model("User");
+        await Booking.deleteMany({ listing: listing._id });
+        await User.updateMany(
+            { wishlist: listing._id },
+            { $pull: { wishlist: listing._id } }
+        );
     }
+});
 
+const Listing = mongoose.model("Listing", ListingSchema);
+Listing.CATEGORIES = LISTING_CATEGORIES;
 
-})
-
-module.exports = mongoose.model('Listing', ListingSchema);
+module.exports = Listing;

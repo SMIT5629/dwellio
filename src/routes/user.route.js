@@ -25,7 +25,7 @@ router
         saveRedirectUrl,
         passport.authenticate("local", {
             failureRedirect: "/login",
-            failureFlash: "Invalid username or password",
+            failureFlash: "Invalid email or password",
         }),
         userControllers.login
     );
@@ -51,7 +51,7 @@ module.exports = router;
 //     saveRedirectUrl,
 //     passport.authenticate("local", {
 //         failureRedirect: "/login",
-//         failureFlash: "Invalid username or password"
+//         failureFlash: "Invalid email or password"
 //     }),
 //     userControllers.login
 // );

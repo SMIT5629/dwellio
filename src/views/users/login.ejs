@@ -1,32 +1,79 @@
 <% layout("layouts/boilerplate") %>
 
-    <div class="row mt-4">
-        <div class="col-6 offset-3">
-
-            <h3 class="mb-3">Sign IN</h3>
-
-            <form action="/login" method="POST" class="needs-validation" novalidate>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="email" name="email" required>
-                    <div class="valid-feedback">Looks good!</div>
-                    <div class="invalid-feedback">Please enter a valid email.</div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required minlength="6">
-                    <div class="valid-feedback">Strong password!</div>
-                    <div class="invalid-feedback">
-                        Password must be at least 6 characters.
+<div class="auth-wrapper">
+    <div class="row justify-content-center w-100 mx-0">
+        <div class="col-12 col-md-10 col-lg-9 col-xl-8 px-0">
+            <div class="auth-card row g-0">
+                <!-- Visual Side Panel -->
+                <div class="col-lg-5 d-none d-lg-block auth-visual">
+                    <img src="/assets/home-page-image.png" alt="Dwellio stays">
+                    <div class="auth-visual-overlay">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="/assets/logo4.png" alt="Dwellio" style="height: 28px; width: auto; position: static; opacity: 1;">
+                            <span class="fw-bold fs-4">dwellio</span>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Welcome back, traveler.</h4>
+                            <p class="small text-white-50 mb-3">
+                                Access your saved wishlist, upcoming bookings, and hosted stays in one place.
+                            </p>
+                            <div class="d-flex flex-column gap-2 small">
+                                <span><i class="fa-solid fa-check text-dwellio me-2"></i>Instant overlap-free bookings</span>
+                                <span><i class="fa-solid fa-check text-dwellio me-2"></i>Save favourites to your wishlist</span>
+                                <span><i class="fa-solid fa-check text-dwellio me-2"></i>Manage trips anytime</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <button class="btn btn-primary w-100" type="submit">
-                    Sign In
-                </button>
+                <!-- Form Panel -->
+                <div class="col-12 col-lg-7 p-4 p-sm-5">
+                    <div class="d-flex align-items-center gap-2 d-lg-none mb-3">
+                        <img src="/assets/logo4.png" alt="Dwellio" style="height: 26px;">
+                        <span class="fw-bold fs-5 text-dwellio">dwellio</span>
+                    </div>
 
-            </form>
+                    <div class="mb-4">
+                        <h3 class="fw-bold mb-1">Log in to your account</h3>
+                        <p class="text-muted small mb-0">Enter your email and password to continue exploring stays.</p>
+                    </div>
+
+                    <form action="/login" method="POST" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold small">Email address</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="you@example.com" autocomplete="email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold small">Password</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+                                <button class="btn btn-outline-secondary border-start-0 toggle-password-btn"
+                                    type="button" data-target="password" aria-label="Show or hide password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-dwellio w-100 py-2 mb-3" type="submit">
+                            Log In
+                        </button>
+
+                        <p class="text-center text-muted small mb-0">
+                            New to Dwellio?
+                            <a href="/signup" class="fw-semibold text-dwellio text-decoration-none">Create an account</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
+</div>

@@ -1,9 +1,9 @@
-<nav class="navbar navbar-expand-lg bg-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-lg dwellio-navbar border-bottom sticky-top py-2">
     <div class="container">
-        <div class="logo">
+        <a href="/" class="logo me-3">
             <img src="/assets/logo4.png" alt="Dwellio logo">
             <h2>dwellio</h2>
-        </div>
+        </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
             aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -11,29 +11,93 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-
-            <div class="navbar-nav">
-                <a class="nav-link px-3" href="/">Home</a>
-                <a class="nav-link px-3" href="/listings">Explore Stays</a>
-                <a class="nav-link px-3" href="/listings/new">Host Your Stay</a>
-            </div>
-
-            <div class="ms-auto d-flex align-items-center gap-2">
-                <% if (!currUser) { %>
-                    <a href="/login" class="btn btn-outline-dark btn-sm px-3">Log in</a>
-                    <a href="/signup" class="btn btn-dark btn-sm px-3">Sign up</a>
-
-                    <% } else { %>
-                        <span class="text-muted small me-1">
-                            <%= currUser.username %>
+            <div class="navbar-nav gap-1">
+                <a class="nav-link px-3 <%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+                <a class="nav-link px-3 <%= currentPath.startsWith('/listings') && currentPath !== '/listings/new' ? 'active' : '' %>"
+                    href="/listings">Explore Stays</a>
+                <a class="nav-link px-3 <%= currentPath === '/listings/new' ? 'active' : '' %>"
+                    href="/listings/new">Host Your Stay</a>
+                <% if (currUser) { %>
+                    <a class="nav-link px-3 <%= currentPath.startsWith('/bookings') ? 'active' : '' %>"
+                        href="/bookings">
+                        My Bookings
+                    </a>
+                    <a class="nav-link px-3 <%= currentPath.startsWith('/wishlist') ? 'active' : '' %>"
+                        href="/wishlist">
+                        Wishlist
+                        <span class="badge rounded-pill text-bg-danger ms-1 wishlist-count-badge <%= wishlistIds.size === 0 ? 'd-none' : '' %>">
+                            <%= wishlistIds.size %>
                         </span>
-                        <a href="/logout" class="btn btn-outline-danger btn-sm px-3">
-                            Logout
+                    </a>
+                    <% if (currUser.role === 'admin') { %>
+                        <a class="nav-link px-3 <%= currentPath.startsWith('/admin') ? 'active' : '' %>"
+                            href="/admin">
+                            <i class="fa-solid fa-shield-halved me-1"></i>Admin
                         </a>
-                        <% } %>
+                    <% } %>
+                <% } %>
             </div>
 
-
+            <div class="ms-auto d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                <% if (!currUser) { %>
+                    <a href="/login" class="btn btn-outline-dark btn-sm px-3 rounded-pill">Log in</a>
+                    <a href="/signup" class="btn btn-dwellio btn-sm px-3 rounded-pill">Sign up</a>
+                <% } else { %>
+                    <div class="dropdown">
+                        <button class="btn btn-light border rounded-pill d-flex align-items-center gap-2 py-1 px-2 dropdown-toggle"
+                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <% if (currUser.avatar) { %>
+                                <img src="<%= currUser.avatar %>" alt="<%= currUser.username %>" class="user-avatar-chip">
+                            <% } else { %>
+                                <span class="user-avatar-chip">
+                                    <%= (currUser.username || currUser.email || 'U').charAt(0) %>
+                                </span>
+                            <% } %>
+                            <span class="small fw-semibold">
+                                <%= currUser.username || currUser.email %>
+                            </span>
+                            <% if (currUser.role === 'admin') { %>
+                                <span class="badge rounded-pill bg-danger-subtle text-danger" style="font-size: 0.65rem;">Admin</span>
+                            <% } %>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li class="px-3 py-2 border-bottom">
+                                <div class="small fw-semibold"><%= currUser.username %></div>
+                                <div class="text-muted" style="font-size: 0.78rem;"><%= currUser.email %></div>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="/bookings">
+                                    <i class="fa-regular fa-calendar-check me-2 text-muted"></i>My Bookings
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="/wishlist">
+                                    <i class="fa-regular fa-heart me-2 text-muted"></i>Wishlist
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="/listings/new">
+                                    <i class="fa-solid fa-house-medical me-2 text-muted"></i>Host Your Stay
+                                </a>
+                            </li>
+                            <% if (currUser.role === 'admin') { %>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item py-2 fw-semibold text-dwellio" href="/admin">
+                                        <i class="fa-solid fa-gauge-high me-2"></i>Admin Dashboard
+                                    </a>
+                                </li>
+                            <% } %>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item py-2 text-danger" href="/logout">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                <% } %>
+            </div>
         </div>
     </div>
 </nav>

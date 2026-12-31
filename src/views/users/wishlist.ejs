@@ -1,0 +1,66 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">
+                <i class="fa-solid fa-heart text-dwellio me-2"></i>My Wishlist
+            </h3>
+            <p class="text-muted small mb-0" id="wishlistPageCount">
+                <%= savedListings.length %> saved <%= savedListings.length === 1 ? "stay" : "stays" %>
+            </p>
+        </div>
+        <a href="/listings" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+            Explore More Stays
+        </a>
+    </div>
+
+    <!-- Empty State -->
+    <div id="wishlistEmpty" class="card border-0 bg-light text-center py-5 px-3 <%= savedListings.length > 0 ? 'd-none' : '' %>">
+        <div class="fs-1 text-dwellio mb-2"><i class="fa-regular fa-heart"></i></div>
+        <h5 class="fw-semibold mb-1">Your wishlist is empty</h5>
+        <p class="text-muted small mb-3">Tap the heart icon on any stay to save it here for later.</p>
+        <div>
+            <a href="/listings" class="btn btn-dwellio px-4">Discover Stays</a>
+        </div>
+    </div>
+
+    <!-- Saved Listings Grid -->
+    <div id="wishlistGrid" class="row g-4 <%= savedListings.length === 0 ? 'd-none' : '' %>">
+        <% savedListings.forEach((listing) => { %>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-wishlist-card>
+                <div class="card border-0 listing-card h-100">
+                    <div class="img-wrapper position-relative">
+                        <a href="/listings/<%= listing._id %>" class="d-block w-100 h-100">
+                            <img src="<%= listing.image %>" alt="<%= listing.title %>">
+                        </a>
+                        <span class="category-badge-overlay"><%= listing.category || "Other" %></span>
+                        <button type="button"
+                            class="wishlist-btn saved"
+                            data-listing-id="<%= listing._id %>"
+                            aria-label="Remove from wishlist"
+                            title="Remove from wishlist">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark pt-2 d-block">
+                        <h6 class="mb-0 fw-semibold text-truncate"><%= listing.title %></h6>
+                        <p class="text-muted small mb-1 text-truncate">
+                            <i class="fa-solid fa-location-dot me-1"></i><%= listing.location %>, <%= listing.country %>
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold small">
+                                ₹ <%= (listing.price || 0).toLocaleString("en-IN") %>
+                                <span class="text-muted fw-normal">/ night</span>
+                            </span>
+                            <span class="text-muted" style="font-size: 0.78rem;">
+                                <i class="fa-solid fa-user-group me-1"></i><%= listing.maxGuests || 4 %>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>

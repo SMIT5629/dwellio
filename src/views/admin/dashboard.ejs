@@ -1,0 +1,183 @@
+<% layout("/layouts/boilerplate") %>
+
+<%- include("./partials/nav") %>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small fw-semibold mb-1">Total Users</div>
+                    <h3 class="fw-bold mb-0"><%= stats.totalUsers %></h3>
+                    <small class="text-muted"><%= stats.totalAdmins %> admin<%= stats.totalAdmins === 1 ? "" : "s" %></small>
+                </div>
+                <div class="stat-icon bg-primary-subtle text-primary">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small fw-semibold mb-1">Total Listings</div>
+                    <h3 class="fw-bold mb-0"><%= stats.totalListings %></h3>
+                    <small class="text-muted"><%= categoryAgg.length %> active categories</small>
+                </div>
+                <div class="stat-icon bg-danger-subtle text-dwellio">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small fw-semibold mb-1">Total Bookings</div>
+                    <h3 class="fw-bold mb-0"><%= stats.totalBookings %></h3>
+                    <small class="text-success"><%= stats.confirmedBookings %> confirmed</small>
+                    <small class="text-muted"> · <%= stats.cancelledBookings %> cancelled</small>
+                </div>
+                <div class="stat-icon bg-success-subtle text-success">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small fw-semibold mb-1">Total Revenue</div>
+                    <h3 class="fw-bold mb-0">₹ <%= stats.totalRevenue.toLocaleString("en-IN") %></h3>
+                    <small class="text-muted">Confirmed & completed</small>
+                </div>
+                <div class="stat-icon bg-warning-subtle text-warning-emphasis">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Middle Section: Recent Bookings + Category Breakdown -->
+<div class="row g-4 mb-4">
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+                <h6 class="fw-bold mb-0">Recent Bookings</h6>
+                <a href="/admin/bookings" class="small text-dwellio text-decoration-none fw-semibold">View all →</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                        <tr>
+                            <th>Guest</th>
+                            <th>Property</th>
+                            <th>Check-in</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="small">
+                        <% if (recentBookings.length === 0) { %>
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No bookings yet.</td>
+                            </tr>
+                        <% } else { %>
+                            <% recentBookings.forEach((b) => { %>
+                                <tr>
+                                    <td class="fw-medium"><%= b.user ? b.user.username : "Deleted user" %></td>
+                                    <td><%= b.listing ? b.listing.title : "Deleted listing" %></td>
+                                    <td><%= new Date(b.checkIn).toISOString().slice(0, 10) %></td>
+                                    <td class="fw-semibold">₹ <%= b.totalPrice.toLocaleString("en-IN") %></td>
+                                    <td>
+                                        <span class="badge rounded-pill text-capitalize <%= b.status === 'confirmed' ? 'bg-success-subtle text-success' : b.status === 'cancelled' ? 'bg-danger-subtle text-danger' : 'bg-primary-subtle text-primary' %>">
+                                            <%= b.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h6 class="fw-bold mb-0">Listings by Category</h6>
+            </div>
+            <div class="card-body">
+                <% if (categoryAgg.length === 0) { %>
+                    <p class="text-muted small mb-0">No listings available.</p>
+                <% } else { %>
+                    <% categoryAgg.forEach((item) => {
+                        const pct = stats.totalListings > 0
+                            ? Math.round((item.count / stats.totalListings) * 100)
+                            : 0;
+                    %>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-medium"><%= item._id %></span>
+                                <span class="text-muted"><%= item.count %> (<%= pct %>%)</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar" role="progressbar"
+                                    style="width: <%= pct %>%; background-color: #FF385C;"></div>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Users -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+        <h6 class="fw-bold mb-0">Newest Users</h6>
+        <a href="/admin/users" class="small text-dwellio text-decoration-none fw-semibold">Manage users →</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small">
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                <% if (recentUsers.length === 0) { %>
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No users found.</td>
+                    </tr>
+                <% } else { %>
+                    <% recentUsers.forEach((u) => { %>
+                        <tr>
+                            <td class="fw-medium"><%= u.username || "—" %></td>
+                            <td class="text-muted"><%= u.email %></td>
+                            <td>
+                                <span class="badge rounded-pill text-capitalize <%= u.role === 'admin' ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' %>">
+                                    <%= u.role || "user" %>
+                                </span>
+                            </td>
+                            <td class="text-muted"><%= u.createdAt ? u.createdAt.toDateString() : "—" %></td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

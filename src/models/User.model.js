@@ -15,7 +15,22 @@ const UserSchema = new mongoose.Schema({
         sparse: true,     // allows nulls safely
         trim: true,
         lowercase: true
-    }
+    },
+    avatar: {
+        type: String,
+        default: null
+    },
+    role: {
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
+    },
+    wishlist: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Listing"
+        }
+    ]
 },  { timestamps: true });
 
 // Enables Passport authentication using email as the username

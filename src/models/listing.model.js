@@ -68,6 +68,10 @@ const ListingSchema = new mongoose.Schema({
 
 }, { timestamps: true });
 
+// Indexes for search & filter performance
+ListingSchema.index({ location: 1, country: 1 });
+ListingSchema.index({ category: 1, price: 1, maxGuests: 1 });
+
 // Automatically delete associated reviews, bookings, and wishlist references when a listing is deleted
 ListingSchema.post("findOneAndDelete", async (listing) => {
     if (listing) {

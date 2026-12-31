@@ -10,10 +10,24 @@ const canManageListing = (listing, user) => {
     return Boolean(listing.owner && listing.owner.equals(user._id));
 };
 
-// Index with Search & Filters
+const CATEGORY_LEGACY_KEYWORDS = {
+    Beachfront: /beachfront|beachside|beach|ocean|sea\b|coast/i,
+    Cabin: /cabin|cottage|lodge|chalet/i,
+    City: /city|urban|downtown|apartment|loft|penthouse/i,
+    Luxury: /luxury|royal|palace|resort|penthouse/i,
+    Mountain: /mountain|hill|hilltop|alpine|alps|slope/i,
+    Villa: /villa|palace|haveli|bungalow|estate/i,
+    Treehouse: /treehouse|treetop|forest/i,
+    Trending: /trending|heritage|royal|unique|houseboat|camp/i,
+    Lakefront: /lake|lakefront|riverside|river|houseboat|waterfront/i,
+};
+
+// Index with Search & Filters aligned with Listing model fields
 const index = async (req, res) => {
     const {
         q = "",
+        location = "",
+        country = "",
         minPrice = "",
         maxPrice = "",
         category = "",
@@ -23,27 +37,57 @@ const index = async (req, res) => {
 
     const filterConditions = [];
 
+    // Multi-word keyword search across Listing text fields
     const trimmedQuery = typeof q === "string" ? q.trim() : "";
     if (trimmedQuery) {
-        const regex = new RegExp(escapeRegex(trimmedQuery), "i");
+        const tokens = trimmedQuery.split(/\s+/).filter(Boolean).slice(0, 6);
+        for (const token of tokens) {
+            const regex = new RegExp(escapeRegex(token), "i");
+            filterConditions.push({
+                $or: [
+                    { title: regex },
+                    { description: regex },
+                    { location: regex },
+                    { country: regex },
+                    { category: regex },
+                    { holdername: regex },
+                ],
+            });
+        }
+    }
+
+    // Dedicated location filter (Listing.location)
+    const trimmedLocation = typeof location === "string" ? location.trim() : "";
+    if (trimmedLocation) {
+        filterConditions.push({ location: new RegExp(escapeRegex(trimmedLocation), "i") });
+    }
+
+    // Dedicated country filter (Listing.country)
+    const trimmedCountry = typeof country === "string" ? country.trim() : "";
+    if (trimmedCountry) {
         filterConditions.push({
-            $or: [
-                { location: regex },
-                { country: regex },
-                { title: regex },
-            ],
+            country: new RegExp(`^${escapeRegex(trimmedCountry)}$`, "i"),
         });
     }
 
-    const minP = minPrice !== "" ? Number(minPrice) : NaN;
-    const maxP = maxPrice !== "" ? Number(maxPrice) : NaN;
-    if ((!Number.isNaN(minP) && minP >= 0) || (!Number.isNaN(maxP) && maxP >= 0)) {
+    // Price range filter (Listing.price)
+    let minP = minPrice !== "" ? Number(minPrice) : NaN;
+    let maxP = maxPrice !== "" ? Number(maxPrice) : NaN;
+    if (!Number.isNaN(minP) && minP < 0) minP = NaN;
+    if (!Number.isNaN(maxP) && maxP < 0) maxP = NaN;
+    if (!Number.isNaN(minP) && !Number.isNaN(maxP) && minP > maxP) {
+        const temp = minP;
+        minP = maxP;
+        maxP = temp;
+    }
+    if (!Number.isNaN(minP) || !Number.isNaN(maxP)) {
         const priceQuery = {};
-        if (!Number.isNaN(minP) && minP >= 0) priceQuery.$gte = minP;
-        if (!Number.isNaN(maxP) && maxP >= 0) priceQuery.$lte = maxP;
+        if (!Number.isNaN(minP)) priceQuery.$gte = minP;
+        if (!Number.isNaN(maxP)) priceQuery.$lte = maxP;
         filterConditions.push({ price: priceQuery });
     }
 
+    // Category filter (Listing.category, with keyword fallback for legacy docs lacking category)
     const validCategory =
         typeof category === "string" && Listing.CATEGORIES.includes(category)
             ? category
@@ -51,20 +95,44 @@ const index = async (req, res) => {
     if (validCategory) {
         if (validCategory === "Other") {
             filterConditions.push({
-                $or: [{ category: "Other" }, { category: { $exists: false } }],
+                $or: [
+                    { category: "Other" },
+                    { category: { $exists: false } },
+                    { category: null },
+                ],
             });
         } else {
-            filterConditions.push({ category: validCategory });
+            const legacyRegex = CATEGORY_LEGACY_KEYWORDS[validCategory];
+            if (legacyRegex) {
+                filterConditions.push({
+                    $or: [
+                        { category: validCategory },
+                        {
+                            category: { $in: [null, undefined] },
+                            $or: [
+                                { title: legacyRegex },
+                                { description: legacyRegex },
+                                { location: legacyRegex },
+                            ],
+                        },
+                    ],
+                });
+            } else {
+                filterConditions.push({ category: validCategory });
+            }
         }
     }
 
-    const guestsNum = guests !== "" ? parseInt(guests, 10) : NaN;
-    if (!Number.isNaN(guestsNum) && guestsNum >= 1) {
+    // Guests capacity filter (Listing.maxGuests, schema default 4 for legacy docs)
+    const rawGuests = guests !== "" ? parseInt(guests, 10) : NaN;
+    const guestsNum = !Number.isNaN(rawGuests) && rawGuests >= 1 ? Math.min(rawGuests, 20) : NaN;
+    if (!Number.isNaN(guestsNum)) {
         if (guestsNum <= 4) {
             filterConditions.push({
                 $or: [
                     { maxGuests: { $gte: guestsNum } },
                     { maxGuests: { $exists: false } },
+                    { maxGuests: null },
                 ],
             });
         } else {
@@ -78,26 +146,39 @@ const index = async (req, res) => {
     if (sort === "price_asc") sortOption = { price: 1 };
     else if (sort === "price_desc") sortOption = { price: -1 };
 
-    const allListings = await Listing.find(mongoFilter).sort(sortOption);
+    const [allListings, rawCountries] = await Promise.all([
+        Listing.find(mongoFilter).sort(sortOption),
+        Listing.distinct("country"),
+    ]);
+
+    const availableCountries = rawCountries
+        .filter((c) => typeof c === "string" && c.trim().length > 0)
+        .map((c) => c.trim())
+        .sort((a, b) => a.localeCompare(b));
 
     const hasActiveFilters = Boolean(
         trimmedQuery ||
-        (!Number.isNaN(minP) && minP >= 0) ||
-        (!Number.isNaN(maxP) && maxP >= 0) ||
+        trimmedLocation ||
+        trimmedCountry ||
+        !Number.isNaN(minP) ||
+        !Number.isNaN(maxP) ||
         validCategory ||
-        (!Number.isNaN(guestsNum) && guestsNum >= 1) ||
+        !Number.isNaN(guestsNum) ||
         (sort && sort !== "newest")
     );
 
     res.render("listings/index", {
         allListings,
         categories: Listing.CATEGORIES,
+        availableCountries,
         filters: {
             q: trimmedQuery,
-            minPrice: !Number.isNaN(minP) && minP >= 0 ? String(minP) : "",
-            maxPrice: !Number.isNaN(maxP) && maxP >= 0 ? String(maxP) : "",
+            location: trimmedLocation,
+            country: trimmedCountry,
+            minPrice: !Number.isNaN(minP) ? String(minP) : "",
+            maxPrice: !Number.isNaN(maxP) ? String(maxP) : "",
             category: validCategory,
-            guests: !Number.isNaN(guestsNum) && guestsNum >= 1 ? String(guestsNum) : "",
+            guests: !Number.isNaN(guestsNum) ? String(guestsNum) : "",
             sort: ["newest", "price_asc", "price_desc"].includes(sort) ? sort : "newest",
         },
         hasActiveFilters,

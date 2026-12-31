@@ -186,7 +186,14 @@ const manageListings = async (req, res) => {
     if (q) {
         const regex = new RegExp(escapeRegex(q), "i");
         conditions.push({
-            $or: [{ title: regex }, { location: regex }, { country: regex }],
+            $or: [
+                { title: regex },
+                { description: regex },
+                { location: regex },
+                { country: regex },
+                { category: regex },
+                { holdername: regex },
+            ],
         });
     }
     if (category) {
